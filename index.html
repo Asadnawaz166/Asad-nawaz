@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Form with Smoke Background</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('/k.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    form {
+      background: rgba(0, 0, 0, 0.75);
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    h1, h3, h4, h5 {
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 15px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #eee;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    input[type="submit"] {
+      background-color: #ff6ec4;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e35ab5;
+    }
+
+    footer {
+      text-align: center;
+      color: #ccc;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    a {
+      color: #ff9fff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <form action="/action.php">
+    <h1>Registration Form</h1>
+    <h3>Enter your data</h3>
+    <input type="text" placeholder="Type your username" required />
+    <input type="password" placeholder="Type your password" required />
+
+    <h4>Enter your Class</h4>
+    <label><input type="radio" name="class" value="class11" /> Class 11</label>
+    <label><input type="radio" name="class" value="class12" /> Class 12</label>
+
+    <h5>Enter your Subject</h5>
+    <label><input type="checkbox" name="subject" value="math" /> Math</label>
+    <label><input type="checkbox" name="subject" value="phy" /> Physics</label>
+    <label><input type="checkbox" name="subject" value="english" /> English</label>
+    <label><input type="checkbox" name="subject" value="computer" /> Computer</label>
+    <label><input type="checkbox" name="subject" value="urdu" /> Urdu</label>
+
+    <h3>Select your city</h3>
+    <select name="city">
+      <option value="Lahore">Lahore</option>
+      <option value="Karachi">Karachi</option>
+      <option value="Faisalabad">Faisalabad</option>
+      <option value="Islamabad">Islamabad</option>
+      <option value="Bahawalpur">Bahawalpur</option>
+      <option value="Bahawalnagar">Bahawalnagar</option>
+    </select>
+
+    <h3>Feedback</h3>
+    <textarea name="feedback" placeholder="Please give your valuable feedback" rows="5"></textarea>
+
+    <input type="submit" value="Submit" />
+  </form>
+    <script src="form-script.js"></script>
+
+  <footer>
+    Contact me at: <a href="mailto:asadnawazz166@gmail.com">asadnawazz166@gmail.com</a>
+  </footer>
+
+</body>
+</html>
