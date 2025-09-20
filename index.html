@@ -7,120 +7,203 @@
   <style>
     * {
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-family: 'Arial', sans-serif;
     }
 
     body {
       margin: 0;
       padding: 0;
-      background: url('/k.jpg') no-repeat center center fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1536240478700-b869070f9279?ixlib=rb-4.0.1&auto=format&fit=crop&w=1600&h=900&q=80') no-repeat center center fixed;
       background-size: cover;
       color: #fff;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
     }
 
     form {
       background: rgba(0, 0, 0, 0.75);
-      max-width: 500px;
-      margin: 40px auto;
       padding: 30px;
       border-radius: 10px;
       box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
     }
 
-    h1, h3, h4, h5 {
+    h1 {
+      text-align: center;
+      margin-top: 0;
       background: linear-gradient(45deg, #ff6ec4, #7873f5);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h3, h4, h5 {
+      color: #ff6ec4;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
     }
 
     input[type="text"],
     input[type="password"],
+    input[type="email"],
     select,
     textarea {
       width: 100%;
-      padding: 10px;
-      margin: 8px 0 15px 0;
-      border: none;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #7873f5;
       border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
     }
 
     label {
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: #eee;
+    }
+
+    .radio-group, .checkbox-group {
+      margin: 10px 0;
+    }
+
+    .radio-group label, .checkbox-group label {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      cursor: pointer;
     }
 
     input[type="radio"],
     input[type="checkbox"] {
       margin-right: 10px;
+      width: 16px;
+      height: 16px;
     }
 
     input[type="submit"] {
-      background-color: #ff6ec4;
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
       color: white;
       border: none;
-      padding: 12px 20px;
+      padding: 14px 20px;
+      width: 100%;
       border-radius: 5px;
       cursor: pointer;
       font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     input[type="submit"]:hover {
-      background-color: #e35ab5;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 110, 196, 0.4);
     }
 
     footer {
       text-align: center;
       color: #ccc;
       font-size: 14px;
-      margin-top: 20px;
+      margin-top: 30px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 5px;
+      width: 100%;
+      max-width: 500px;
     }
 
     a {
       color: #ff9fff;
       text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: #ff6ec4;
+      text-decoration: underline;
+    }
+
+    .required {
+      color: #ff6ec4;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <form id="registrationForm">
+      <h1>Student Registration Form</h1>
+      
+      <div class="form-group">
+        <h3>Enter your data <span class="required">*</span></h3>
+        <input type="text" placeholder="Type your username" required />
+        <input type="password" placeholder="Type your password" required />
+        <input type="email" placeholder="Type your email" required />
+      </div>
 
-  <form action="/action.php">
-    <h1>Registration Form</h1>
-    <h3>Enter your data</h3>
-    <input type="text" placeholder="Type your username" required />
-    <input type="password" placeholder="Type your password" required />
+      <div class="form-group">
+        <h4>Enter your Class <span class="required">*</span></h4>
+        <div class="radio-group">
+          <label><input type="radio" name="class" value="class11" required /> Class 11</label>
+          <label><input type="radio" name="class" value="class12" /> Class 12</label>
+        </div>
+      </div>
 
-    <h4>Enter your Class</h4>
-    <label><input type="radio" name="class" value="class11" /> Class 11</label>
-    <label><input type="radio" name="class" value="class12" /> Class 12</label>
+      <div class="form-group">
+        <h5>Select your Subjects <span class="required">*</span></h5>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="subject" value="math" /> Mathematics</label>
+          <label><input type="checkbox" name="subject" value="phy" /> Physics</label>
+          <label><input type="checkbox" name="subject" value="english" /> English</label>
+          <label><input type="checkbox" name="subject" value="computer" /> Computer Science</label>
+          <label><input type="checkbox" name="subject" value="urdu" /> Urdu</label>
+        </div>
+      </div>
 
-    <h5>Enter your Subject</h5>
-    <label><input type="checkbox" name="subject" value="math" /> Math</label>
-    <label><input type="checkbox" name="subject" value="phy" /> Physics</label>
-    <label><input type="checkbox" name="subject" value="english" /> English</label>
-    <label><input type="checkbox" name="subject" value="computer" /> Computer</label>
-    <label><input type="checkbox" name="subject" value="urdu" /> Urdu</label>
+      <div class="form-group">
+        <h3>Select your city <span class="required">*</span></h3>
+        <select name="city" required>
+          <option value="">-- Please select --</option>
+          <option value="Lahore">Lahore</option>
+          <option value="Karachi">Karachi</option>
+          <option value="Faisalabad">Faisalabad</option>
+          <option value="Islamabad">Islamabad</option>
+          <option value="Bahawalpur">Bahawalpur</option>
+          <option value="Bahawalnagar">Bahawalnagar</option>
+        </select>
+      </div>
 
-    <h3>Select your city</h3>
-    <select name="city">
-      <option value="Lahore">Lahore</option>
-      <option value="Karachi">Karachi</option>
-      <option value="Faisalabad">Faisalabad</option>
-      <option value="Islamabad">Islamabad</option>
-      <option value="Bahawalpur">Bahawalpur</option>
-      <option value="Bahawalnagar">Bahawalnagar</option>
-    </select>
+      <div class="form-group">
+        <h3>Feedback</h3>
+        <textarea name="feedback" placeholder="Please give your valuable feedback" rows="5"></textarea>
+      </div>
 
-    <h3>Feedback</h3>
-    <textarea name="feedback" placeholder="Please give your valuable feedback" rows="5"></textarea>
-
-    <input type="submit" value="Submit" />
-  </form>
-    <script src="form-script.js"></script>
+      <input type="submit" value="Register Now" />
+    </form>
+  </div>
 
   <footer>
     Contact me at: <a href="mailto:asadnawazz166@gmail.com">asadnawazz166@gmail.com</a>
   </footer>
 
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Form submitted successfully! (This is a demo - data would be processed in a real application)');
+      this.reset();
+    });
+  </script>
 </body>
 </html>
